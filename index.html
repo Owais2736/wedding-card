@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Engagement Invite</title>
+  <title>Engagement Invitation</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -12,6 +12,7 @@
       font-family: 'Playfair Display', serif;
       background: url('https://t3.ftcdn.net/jpg/01/78/07/96/360_F_178079650_J6H1bEM6tuTWBCxxRsu3h6GSdqqberqn.jpg') no-repeat center center fixed;
       background-size: cover;
+      overflow: hidden;
       color: #fff;
     }
 
@@ -19,23 +20,26 @@
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      flex-direction: column;
       padding: 2rem;
-      background-color: rgba(0, 0, 0, 0.4);
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.45);
       opacity: 0;
+      z-index: 1;
       transition: opacity 1s ease;
     }
 
-    .active { opacity: 1; z-index: 2; }
+    .section.active {
+      opacity: 1;
+      z-index: 2;
+      animation: fadeUp 1s ease-out;
+    }
 
-    .arabic {
-      font-size: 1.8rem;
-      color: #ffe6ff;
-      font-family: 'Amiri', serif;
-      margin-bottom: 1rem;
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .invited {
@@ -45,14 +49,63 @@
       animation: glow 2s infinite alternate;
     }
 
-    .details, .quote, .thank {
+    .quote, .thank, .details {
       font-size: 1.3rem;
-      max-width: 600px;
+      max-width: 700px;
       background: rgba(255, 255, 255, 0.15);
-      padding: 1.2rem;
+      padding: 2rem;
       border-radius: 14px;
       box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(5px);
+      color: #fff;
+    }
+
+    .arabic {
+      font-size: 2rem;
+      color: #ffe6ff;
+      font-family: 'Amiri', serif;
+      margin-bottom: 1rem;
+    }
+
+    .card, .date-card {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      max-width: 750px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: #ffe6ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #eee;
+      margin-bottom: 2rem;
+    }
+
+    .host {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .event-title {
+      font-size: 1.7rem;
+      font-weight: bold;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #ffd6f6;
+      margin: 0.5rem 0;
     }
 
     .calendar {
@@ -74,14 +127,13 @@
       font-weight: bold;
       color: #fff;
       font-size: 0.95rem;
-      box-shadow: inset 0 0 5px rgba(255,255,255,0.1);
     }
 
     .calendar .heart {
       background: #e74c3c;
       color: #fff;
       animation: heartbeat 1s infinite;
-      box-shadow: 0 0 15px #e74c3c, 0 0 25px rgba(255,255,255,0.2);
+      box-shadow: 0 0 15px #e74c3c;
     }
 
     @keyframes heartbeat {
@@ -94,10 +146,22 @@
       to { text-shadow: 0 0 25px #ffccff; }
     }
 
+    .time-place {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-top: 1rem;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #ffbfd9;
+    }
+
     audio {
       position: fixed;
       bottom: 10px;
       left: 10px;
+      z-index: 999;
     }
 
     @media(max-width: 500px) {
@@ -105,66 +169,66 @@
         grid-template-columns: repeat(7, 30px);
         gap: 6px;
       }
-
       .calendar div {
         width: 30px;
         height: 30px;
         font-size: 0.8rem;
       }
-
       .invited { font-size: 2.2rem; }
-      .details, .quote, .thank { font-size: 1rem; }
+      .name { font-size: 1.7rem; }
+      .event-title { font-size: 1.2rem; }
+      .details, .line, .weds, .time-place { font-size: 0.95rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Section 1: Quranic Verse -->
+  <!-- Section 1 -->
   <div class="section active" id="section1">
-    <div class="arabic">
-      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+    <div class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</div>
+    <div class="details">
+      “Aur Uski nishaniyon mein se hai ke usne tumhare liye tumhi mein se jodiyan banaye taake tum un mein sukoon paao.”<br>
+      <strong>– Surah Ar-Rum (30:21)</strong><br><br>
+      <em>In this sacred union, may we find peace, understanding, and endless mercy of Allah SWT.</em>
     </div>
-    <p class="details">
-      "And among His signs is that He created for you from yourselves mates that you may find tranquility in them." – (Surah Ar-Rum: 21)
-    </p>
   </div>
 
-  <!-- Section 3: You're Invited -->
-  <div class="section" id="section3">
+  <!-- Section 2 -->
+  <div class="section" id="section2">
     <div class="invited">You're Invited!</div>
-  </div>
-
-  <!-- Section 4: Matching Floral Wedding Card Design -->
-  <div class="section" id="section4" style="background: url('https://i.pinimg.com/736x/a5/53/60/a553609b2cd397395bc390063d81fccc.jpg') no-repeat center center; background-size: contain; background-color: rgba(255, 255, 255, 0.95);">
-    <div style="max-width: 400px; margin: auto; padding: 2rem; font-family: 'Playfair Display', serif; color: #4b2354;">
-      <img src="https://i.ibb.co/yY5kMFx/bismillah.png" alt="Bismillah" style="width: 100px; margin: 0 auto 1rem; display: block;">
-      <p style="text-align: center; font-size: 1rem;">Please join us to celebrate the engagement of:</p>
-      <h2 style="font-family: 'Great Vibes', cursive; font-size: 2rem; margin: 1rem 0;">Owais & Ayesha</h2>
-
-      <div style="text-align: center; font-size: 1rem; margin-top: 1.5rem;">
-        <p><strong>AUGUST</strong></p>
-        <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0.5rem 0;">
-          <div style="background-color: #e8d9f1; padding: 6px 12px; border-radius: 5px;">WEDNESDAY</div>
-          <div style="font-size: 2.5rem; font-weight: bold; color: #a352c4;">20</div>
-          <div style="background-color: #e8d9f1; padding: 6px 12px; border-radius: 5px;">AT 07:00 PM</div>
-        </div>
-        <p>2025</p>
-      </div>
-
-      <p style="margin-top: 2rem; font-weight: bold;">VIP Grand Ballroom</p>
-      <p style="font-size: 0.9rem;">Karachi, Pakistan</p>
+    <div class="details">
+      With love in our hearts and duas on our lips,<br>
+      we joyfully invite you to celebrate the beautiful bond of our beloved children.<br><br>
+      Join us as they step into a new chapter filled with love, prayer, and companionship.<br><br>
+      <strong>“Every love story is beautiful, but ours is written by Allah.” 💞</strong>
     </div>
   </div>
 
-  <!-- Section 5: VIP Full Calendar -->
-  <div class="section" id="section5">
-    <div class="details" style="padding: 2rem; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 20px; backdrop-filter: blur(10px); box-shadow: 0 0 20px rgba(255,255,255,0.2); color: #fff;">
-      <h2 style="font-size: 1.6rem; margin-bottom: 1rem; letter-spacing: 1px;">📅 August 2025</h2>
+  <!-- Section 3 -->
+  <div class="section" id="section3">
+    <div class="card">
+      <div class="bismillah">بِسْمِ ٱللّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+      <div class="subtitle">In the name of Allah, the Most Gracious, the Most Merciful</div>
+      <div class="host">Mr & Mrs Alamgir Ali</div>
+      <p>with immense joy and gratitude to Allah (SWT)</p>
+      <div class="event-title">request the honour of your presence at the Engagement (Mangni) of their beloved son</div>
+      <div class="name">Abdullah Ansari</div>
+      <div class="weds">With</div>
+      <div class="name">Nabila Sajid</div>
+      <p>Daughter of Muhammad Sajid</p>
+      <br>
+      <p><em>“May Allah bless them with endless love, barakah, and a lifetime of togetherness.” 🌙</em></p>
+    </div>
+  </div>
 
+  <!-- Section 4 -->
+  <div class="section" id="section4">
+    <div class="details">
+      <h2>📅 August 2025</h2>
+      <p>Allah (SWT) has written this beautiful day in their fate, and we can’t wait to share it with you.</p>
       <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 0.5rem; font-weight: bold; color: #ffd6ff;">
         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
-
       <div class="calendar">
         <div></div><div></div><div></div><div></div>
         <div>1</div><div>2</div><div>3</div>
@@ -173,22 +237,38 @@
         <div>18</div><div>19</div><div class="heart">20</div><div>21</div><div>22</div><div>23</div><div>24</div>
         <div>25</div><div>26</div><div>27</div><div>28</div><div>29</div><div>30</div><div>31</div>
       </div>
-
-      <p style="margin-top: 1rem; font-size: 1rem; font-style: italic;">Mark your calendars! ✨</p>
+      <p style="margin-top: 1rem;">💘 Save the Date — a day of barakah and beginnings.</p>
     </div>
   </div>
 
-  <!-- Section 6: Romantic Quote -->
+  <!-- Section 5 -->
+  <div class="section" id="section5">
+    <div class="date-card">
+      <h2 class="event-title">26th December 2024</h2>
+      <p>on Thursday</p>
+      <div class="time-place">
+        🕊️ <strong>Nikkah:</strong> <span class="highlight">7:00 PM</span><br>
+        🍽️ <strong>Dinner:</strong> <span class="highlight">8:00 PM</span><br><br>
+        📍 <strong>Venue:</strong> Hate Noor, Dargah Ajmer Shareef
+      </div>
+      <br>
+      <p><em>“Together with Allah's will, we begin this journey of faith, love & unity.”</em></p>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
   <div class="section" id="section6">
-    <div class="quote">
-      “Two souls but a single thought, two hearts that beat as one.” 💖
-    </div>
+    <div class="quote">“When two souls are meant for each other, no distance is too far, no time too long, and no barrier can keep them apart.” 💍💕<br><br>
+    <strong>— Written in Qadr, Blessed in Duas.</strong></div>
   </div>
 
-  <!-- Section 7: Thank You -->
+  <!-- Section 7 -->
   <div class="section" id="section7">
     <div class="thank">
-      Thank You!<br>Your presence will bring us joy.
+      We are grateful for your blessings & love.<br>
+      Thank you for being part of our special day. 🌸<br><br>
+      <strong>With Love & Duas,</strong><br>
+      The Families of Mubashir & Fatima
     </div>
   </div>
 
@@ -197,16 +277,16 @@
     <source src="https://cdn.pixabay.com/download/audio/2023/03/16/audio_167e0fd838.mp3" type="audio/mp3">
   </audio>
 
-  <!-- Section Transition -->
+  <!-- JavaScript for transition -->
   <script>
     const sections = document.querySelectorAll('.section');
     let current = 0;
+
     setInterval(() => {
       sections[current].classList.remove('active');
       current = (current + 1) % sections.length;
       sections[current].classList.add('active');
-    }, 6000);
+    }, 7000);
   </script>
-
 </body>
 </html>
